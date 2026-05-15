@@ -29,3 +29,23 @@ cargo run -- -o rust-lang -r rust --from 2026-03-25 --till 2026-03-31
 - `--from` / `--till`: filter prs by creation date
 - `--authors`: filter by specific authors (comma separated)
 - tool uses `less` for the output
+
+
+## example output
+
+```bash
+Searching PRs with query: "author:JonathanBrouwer author:RalfJung repo:rust-lang/rust is:pr is:merged created:2026-03-25..2026-03-31"...
+^M   Fetched 17 matching PRs...
+Search completed.
+
+Analytics for rust-lang/rust (2 authors analyzed from 17 total PRs)
+================================================================================
+shape: (2, 6)
+┌─────────────────┬─────────────────┬───────────┬────────────┬─────────┬──────────────┐
+│ author          ┆ avg_merge_time  ┆ total_prs ┆ avg_add    ┆ avg_del ┆ avg_comments │
+╞═════════════════╪═════════════════╪═══════════╪════════════╪═════════╪══════════════╡
+│ JonathanBrouwer ┆ 0 days 5 hours  ┆ 9         ┆ 666.555556 ┆ 344.0   ┆ 8.333333     │
+│ RalfJung        ┆ 5 days 22 hours ┆ 8         ┆ 218.75     ┆ 132.875 ┆ 8.5          │
+└─────────────────┴─────────────────┴───────────┴────────────┴─────────┴──────────────┘
+================================================================================
+```
